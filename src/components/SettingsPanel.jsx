@@ -1,4 +1,6 @@
 import React, { memo } from "react";
+import cocoClasses from "../utils/yolo_classes.json";
+import faceClasses from "../utils/yolo_face_classes.json";
 
 const SettingsPanel = memo(function SettingsPanel({
   cameraSelectorRef,
@@ -48,6 +50,9 @@ const SettingsPanel = memo(function SettingsPanel({
               name="model-selector"
               onChange={(e) => {
                 modelConfigRef.current.model = e.target.value;
+                modelConfigRef.current.classes = e.target.value.includes("face")
+                  ? faceClasses
+                  : cocoClasses;
                 loadModel();
               }}
               disabled={activeFeature !== null}
@@ -58,6 +63,7 @@ const SettingsPanel = memo(function SettingsPanel({
               <option value="yolo11m">YOLO11m (20.1M)</option>
               <option value="yolo12n">YOLO12n (2.6M)</option>
               <option value="yolo12s">YOLO12s (9.3M)</option>
+              <option value="yolo11n-face">YOLO11n-face (2.8M)</option>
               {customModels.map((model, index) => (
                 <option key={index} value={model.url}>
                   {model.name}
